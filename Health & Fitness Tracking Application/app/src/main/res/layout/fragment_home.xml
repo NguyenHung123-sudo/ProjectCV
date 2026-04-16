@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Greeting -->
+        <TextView
+            android:id="@+id/tv_greeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chào buổi sáng! ☀️"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/tv_date_today"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hôm nay"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Calo Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔥 Calo hôm nay"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Calo lớn ở giữa -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:id="@+id/tv_cal_eaten"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Đã ăn: 0 kcal"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+                    <TextView
+                        android:id="@+id/tv_cal_left"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/primary"
+                        android:textSize="52sp"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kcal còn lại"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:id="@+id/tv_cal_target"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mục tiêu: 0 kcal"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Macro Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🥗 Dinh dưỡng hôm nay"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="14dp"/>
+
+            <!-- Protein -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="16dp" android:layout_height="16dp"
+                    android:background="@color/color_protein" android:layout_marginEnd="8dp"/>
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                    android:text="Đạm" android:textColor="@color/text_primary" android:textSize="13sp"/>
+                <ProgressBar android:id="@+id/progress_protein"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp" android:layout_height="8dp"
+                    android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
+                    android:progressTint="@color/color_protein" android:max="100"/>
+                <TextView android:id="@+id/tv_protein_val"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0g/0g" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+            </LinearLayout>
+
+            <!-- Carbs -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="16dp" android:layout_height="16dp"
+                    android:background="@color/color_carbs" android:layout_marginEnd="8dp"/>
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                    android:text="Tinh bột" android:textColor="@color/text_primary" android:textSize="13sp"/>
+                <ProgressBar android:id="@+id/progress_carbs"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp" android:layout_height="8dp"
+                    android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
+                    android:progressTint="@color/color_carbs" android:max="100"/>
+                <TextView android:id="@+id/tv_carbs_val"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0g/0g" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+            </LinearLayout>
+
+            <!-- Fat -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="16dp" android:layout_height="16dp"
+                    android:background="@color/color_fat" android:layout_marginEnd="8dp"/>
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                    android:text="Chất béo" android:textColor="@color/text_primary" android:textSize="13sp"/>
+                <ProgressBar android:id="@+id/progress_fat"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp" android:layout_height="8dp"
+                    android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
+                    android:progressTint="@color/color_fat" android:max="100"/>
+                <TextView android:id="@+id/tv_fat_val"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0g/0g" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Water + Exercise Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+            <!-- Water Card -->
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical" android:padding="16dp" android:layout_marginEnd="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="💧 Nước" android:textColor="@color/text_secondary" android:textSize="13sp"
+                    android:layout_marginBottom="8dp"/>
+                <TextView android:id="@+id/tv_water_val"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0 ml" android:textColor="@color/color_water"
+                    android:textSize="22sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tv_water_target"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="/ 0 ml" android:textColor="@color/text_secondary" android:textSize="11sp"
+                    android:layout_marginBottom="8dp"/>
+                <ProgressBar android:id="@+id/progress_water"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="6dp"
+                    android:progressTint="@color/color_water" android:max="2000"/>
+            </LinearLayout>
+
+            <!-- BMI Card -->
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical" android:padding="16dp" android:layout_marginStart="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📊 Chỉ số BMI" android:textColor="@color/text_secondary" android:textSize="13sp"
+                    android:layout_marginBottom="8dp"/>
+                <TextView android:id="@+id/tv_bmi_val"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="--" android:textColor="@color/primary"
+                    android:textSize="22sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tv_bmi_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Bình thường" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Watch Data Card -->
+        <LinearLayout
+            android:id="@+id/ll_home_steps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⌚ Dữ liệu Đồng hồ hôm nay"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                         android:id="@+id/tv_home_steps"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="0 bước"
+                         android:textColor="#26C6DA"
+                         android:textSize="20sp"
+                         android:textStyle="bold" />
+                    <TextView
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="Bước chân"
+                         android:textColor="@color/text_secondary"
+                         android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                         android:id="@+id/tv_home_hr"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="-- bpm"
+                         android:textColor="#F44336"
+                         android:textSize="20sp"
+                         android:textStyle="bold" />
+                    <TextView
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="Nhịp tim"
+                         android:textColor="@color/text_secondary"
+                         android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chi tiết ＞"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Recommendation Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🤖 Gợi ý bữa tiếp theo"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+                <TextView android:id="@+id/tv_recommend_emoji"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✅" android:textSize="24sp" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/tv_recommend_msg"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Ăn uống cân bằng nhé!" android:textColor="@color/text_primary"
+                    android:textSize="13sp" android:lineSpacingMultiplier="1.4"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/ll_recommend_foods"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+        <!-- Quick Add Button -->
+        <Button
+            android:id="@+id/btn_add_food_home"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="+ Thêm bữa ăn"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:background="@drawable/bg_btn_primary"
+            android:layout_marginBottom="8dp"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- Header: Date navigation -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="@color/bg_card"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="0dp">
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_prev_day"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="‹"
+                android:textSize="28sp"
+                android:textColor="@color/primary"
+                app:cornerRadius="24dp" />
+
+            <TextView
+                android:id="@+id/tv_diary_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Hôm nay"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_next_day"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="›"
+                android:textSize="28sp"
+                android:textColor="@color/primary"
+                app:cornerRadius="24dp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Meal list -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Bữa sáng -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" 
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" 
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <LinearLayout 
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" 
+                        android:gravity="center_vertical">
+                        <TextView 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" 
+                            android:text="🌅 Bữa sáng"
+                            android:textColor="@color/color_breakfast" 
+                            android:textSize="16sp" 
+                            android:textStyle="bold"/>
+                        <TextView 
+                            android:id="@+id/tv_breakfast_cal"
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"
+                            android:text="0 kcal" 
+                            android:textColor="@color/text_secondary" 
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout 
+                        android:id="@+id/ll_breakfast_items"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" 
+                        android:paddingTop="12dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bữa trưa -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" 
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" 
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <LinearLayout 
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" 
+                        android:gravity="center_vertical">
+                        <TextView 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" 
+                            android:text="☀️ Bữa trưa"
+                            android:textColor="@color/color_lunch" 
+                            android:textSize="16sp" 
+                            android:textStyle="bold"/>
+                        <TextView 
+                            android:id="@+id/tv_lunch_cal"
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"
+                            android:text="0 kcal" 
+                            android:textColor="@color/text_secondary" 
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout 
+                        android:id="@+id/ll_lunch_items"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" 
+                        android:paddingTop="12dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bữa tối -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" 
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" 
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <LinearLayout 
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" 
+                        android:gravity="center_vertical">
+                        <TextView 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" 
+                            android:text="🌙 Bữa tối"
+                            android:textColor="@color/color_dinner" 
+                            android:textSize="16sp" 
+                            android:textStyle="bold"/>
+                        <TextView 
+                            android:id="@+id/tv_dinner_cal"
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"
+                            android:text="0 kcal" 
+                            android:textColor="@color/text_secondary" 
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout 
+                        android:id="@+id/ll_dinner_items"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" 
+                        android:paddingTop="12dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Ăn vặt -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" 
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" 
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <LinearLayout 
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" 
+                        android:gravity="center_vertical">
+                        <TextView 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" 
+                            android:text="🍎 Ăn vặt"
+                            android:textColor="@color/color_snack" 
+                            android:textSize="16sp" 
+                            android:textStyle="bold"/>
+                        <TextView 
+                            android:id="@+id/tv_snack_cal"
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"
+                            android:text="0 kcal" 
+                            android:textColor="@color/text_secondary" 
+                            android:textSize="14sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout 
+                        android:id="@+id/ll_snack_items"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" 
+                        android:paddingTop="12dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Uống thuốc -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" 
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout 
+                    android:layout_width="match_parent" 
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" 
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <LinearLayout 
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" 
+                        android:gravity="center_vertical">
+                        <TextView 
+                            android:layout_width="0dp" 
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" 
+                            android:text="💊 Uống thuốc"
+                            android:textColor="@color/color_medication" 
+                            android:textSize="16sp" 
+                            android:textStyle="bold"/>
+                        <Button 
+                            android:id="@+id/btn_add_medication"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="wrap_content" 
+                            android:layout_height="wrap_content"
+                            android:minHeight="0dp" 
+                            android:minWidth="0dp" 
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="+ Thêm" 
+                            android:textSize="14sp"
+                            android:textColor="@color/color_medication"/>
+                    </LinearLayout>
+                    <LinearLayout 
+                        android:id="@+id/ll_medication_items"
+                        android:layout_width="match_parent" 
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" 
+                        android:paddingTop="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@color/bg_card"
+        android:elevation="16dp"
+        android:gravity="center">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_ai_plan"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="Kế hoạch AI"
+            app:icon="@android:drawable/ic_menu_sort_by_size"
+            app:iconGravity="textStart"
+            android:textColor="@color/primary"
+            android:textSize="15sp"
+            app:cornerRadius="16dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            app:strokeColor="@color/primary"
+            app:strokeWidth="1.5dp"
+            android:layout_marginEnd="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_food_diary"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="Thêm món"
+            app:icon="@android:drawable/ic_input_add"
+            app:iconGravity="textStart"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/primary"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="👟 Số bước chân"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#FFECEFF1"/>
+
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ghi lại bước chân mỗi ngày để theo dõi vận động"
+            android:textSize="13sp"
+            android:textColor="#FFECEFF1"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Card tiến trình hôm nay -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="20dp"
+            android:layout_marginBottom="16dp">
+
+            <!-- Số bước lớn -->
+            <TextView
+                android:id="@+id/tv_steps_today"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="56sp"
+                android:textStyle="bold"
+                android:textColor="#FF66BB6A"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="bước hôm nay"
+                android:textSize="14sp"
+                android:textColor="#FFECEFF1"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- % + km + kcal -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tv_step_percent"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0%"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF26C6DA"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tv_steps_km"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:text="0.00 km  •  🔥 0 kcal"
+                    android:textSize="14sp"
+                    android:textColor="#FFCFD8DC"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- Progress bar -->
+            <ProgressBar
+                android:id="@+id/progress_steps"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:max="10000"
+                android:progress="0"
+                android:progressTint="#FF66BB6A"
+                android:progressBackgroundTint="#33FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_steps_goal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mục tiêu: 10,000 bước"
+                android:textSize="12sp"
+                android:textColor="#FFB0BEC5"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- Card Đồng bộ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔄 Dữ liệu Vòng tay thông minh"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFECEFF1"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nhịp tim trung bình"
+                android:textSize="13sp"
+                android:textColor="#FFB0BEC5"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tv_heart_rate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="-- bpm"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#FFF44336"
+                android:gravity="center"
+                android:layout_marginBottom="20dp"/>
+
+            <Button
+                android:id="@+id/btn_sync_watch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⌚ Lấy dữ liệu mới nhất"
+                android:textSize="15sp"
+                android:backgroundTint="#FF2196F3"
+                android:textColor="#FFFFFFFF"/>
+        </LinearLayout>
+
+        <!-- Thống kê 7 ngày -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📊 Lịch sử 7 ngày"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFECEFF1"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_avg_steps_7d"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TB 7 ngày: -- bước/ngày"
+                android:textSize="13sp"
+                android:textColor="#FF66BB6A"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:id="@+id/ll_step_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💡 WHO khuyến nghị ≥ 8,000–10,000 bước/ngày để duy trì sức khỏe tim mạch"
+            android:textSize="11sp"
+            android:textColor="#FFB0BEC5"
+            android:layout_marginBottom="80dp"/>
+
+    </LinearLayout>
+</ScrollView>

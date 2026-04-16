@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Period filter -->
+        <RadioGroup
+            android:id="@+id/rg_period"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton android:id="@+id/rb_7days"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="7 ngày"
+                android:textColor="@color/text_primary" android:checked="true"
+                android:gravity="center"/>
+            <RadioButton android:id="@+id/rb_14days"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="14 ngày"
+                android:textColor="@color/text_primary" android:gravity="center"/>
+            <RadioButton android:id="@+id/rb_30days"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="30 ngày"
+                android:textColor="@color/text_primary" android:gravity="center"/>
+        </RadioGroup>
+
+        <!-- Summary card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📊 Tóm tắt"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView android:id="@+id/tv_avg_cal"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="TB: -- kcal/ngày"
+                android:textColor="@color/text_primary" android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+            <TextView android:id="@+id/tv_avg_water"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="TB: -- ml/ngày"
+                android:textColor="@color/color_water" android:textSize="14sp"
+                android:layout_marginBottom="4dp"/>
+            <TextView android:id="@+id/tv_total_exercise"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Đã đốt: -- kcal"
+                android:textColor="@color/color_protein" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <!-- Calorie chart -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔥 Biểu đồ Calo"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp"/>
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/chart_calories"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"/>
+        </LinearLayout>
+
+        <!-- Water chart -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💧 Biểu đồ Nước"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp"/>
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/chart_water"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"/>
+        </LinearLayout>
+
+        <!-- Weight trend -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="⚖️ Xu hướng cân nặng"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"/>
+            <Button
+                android:id="@+id/btn_add_weight"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="+ Cập nhật"
+                android:textSize="10sp"
+                android:backgroundTint="@color/primary"
+                android:textColor="@color/white"
+                android:paddingHorizontal="8dp"
+                style="@style/Widget.MaterialComponents.Button.TextButton"/>
+        </LinearLayout>
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chart_weight"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

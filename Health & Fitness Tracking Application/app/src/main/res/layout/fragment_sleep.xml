@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="😴 Theo dõi giấc ngủ"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFECEFF1"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ghi lại giấc ngủ mỗi đêm để phân tích sức khỏe"
+            android:textSize="13sp"
+            android:textColor="#FFECEFF1"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Card nhập giờ ngủ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌙 Ghi giấc ngủ hôm nay"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFECEFF1"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Hàng giờ ngủ & thức -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tv_sleep_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Giờ ngủ: 22:00"
+                        android:textSize="14sp"
+                        android:textColor="#FFCFD8DC"
+                        android:gravity="center"
+                        android:background="@drawable/bg_input_dark"
+                        android:padding="10dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <Button
+                        android:id="@+id/btn_set_sleep_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🌙 Chọn giờ ngủ"
+                        android:textSize="12sp"
+                        android:backgroundTint="#FF1565C0"
+                        android:textColor="#FFFFFFFF"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="8dp">
+
+                    <TextView
+                        android:id="@+id/tv_wake_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Thức dậy: 06:00"
+                        android:textSize="14sp"
+                        android:textColor="#FFCFD8DC"
+                        android:gravity="center"
+                        android:background="@drawable/bg_input_dark"
+                        android:padding="10dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <Button
+                        android:id="@+id/btn_set_wake_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="☀️ Chọn giờ dậy"
+                        android:textSize="12sp"
+                        android:backgroundTint="#FFEF6C00"
+                        android:textColor="#FFFFFFFF"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Thời lượng tính toán -->
+            <TextView
+                android:id="@+id/tv_sleep_duration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Thời gian ngủ: -- giờ"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FF66BB6A"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Progress bar giờ ngủ -->
+            <ProgressBar
+                android:id="@+id/progress_sleep"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#FF66BB6A"
+                android:progressBackgroundTint="#33FFFFFF"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Đánh giá chất lượng giấc ngủ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Chất lượng giấc ngủ:"
+                android:textSize="14sp"
+                android:textColor="#FFB0BEC5"
+                android:layout_marginBottom="8dp"/>
+
+            <RatingBar
+                android:id="@+id/rating_sleep_quality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="1"
+                android:rating="3"
+                android:progressTint="#FFFFCA28"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tv_quality_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bình thường 😐"
+                android:textSize="13sp"
+                android:textColor="#FFCFD8DC"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btn_save_sleep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💾 Lưu giấc ngủ hôm nay"
+                android:textSize="15sp"
+                android:backgroundTint="#FF00ACC1"
+                android:textColor="#FFFFFFFF"/>
+        </LinearLayout>
+
+        <!-- Thống kê 7 ngày -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_dark"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📊 Thống kê 7 ngày gần nhất"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFECEFF1"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_avg_sleep_7d"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TB 7 ngày: -- giờ / đêm"
+                android:textSize="14sp"
+                android:textColor="#FF66BB6A"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:id="@+id/ll_sleep_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+        </LinearLayout>
+
+        <!-- Ghi chú cuối -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💡 Khuyến nghị: người trưởng thành nên ngủ 7–9 giờ/đêm (WHO 2023)"
+            android:textSize="11sp"
+            android:textColor="#FFB0BEC5"
+            android:layout_marginBottom="80dp"/>
+
+    </LinearLayout>
+</ScrollView>

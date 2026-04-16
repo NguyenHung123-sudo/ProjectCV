@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">HealthTrack</string>
+
+    <!-- ===== SOCIAL LOGIN CREDENTIALS =====
+         TODO: Thay các giá trị dưới đây bằng ID thật từ console của bạn:
+         - Facebook: https://developers.facebook.com/apps/
+         - Google: https://console.firebase.google.com/  (lấy web_client_id từ google-services.json)
+    -->
+    <!-- Facebook App ID và Client Token (lấy từ Facebook Developer Console) -->
+    <string name="facebook_app_id">YOUR_FACEBOOK_APP_ID</string>
+    <string name="facebook_client_token">YOUR_FACEBOOK_CLIENT_TOKEN</string>
+    <string name="fb_login_protocol_scheme">fbYOUR_FACEBOOK_APP_ID</string>
+
+    <!--
+        ⚠️ QUAN TRỌNG: Thay giá trị dưới đây bằng client_id thật từ google-services.json
+        Cách lấy:
+        1. Firebase Console → Project Settings → General → App Android → Download google-services.json
+        2. Mở file json → tìm "client_type": 3 → copy "client_id" bên trên nó
+        3. Dán vào đây (dạng: xxxx-xxxx.apps.googleusercontent.com)
+    -->
+    <string name="google_web_client_id">YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Tổng quan</string>
+    <string name="nav_diary">Nhật ký</string>
+    <string name="nav_water">Nước</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="nav_profile">Hồ sơ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Hãy bắt đầu hành trình sức khỏe của bạn!</string>
+    <string name="onboarding_subtitle">Điền thông tin để chúng tôi tính toán chỉ số phù hợp cho bạn</string>
+    <string name="hint_name">Tên của bạn</string>
+    <string name="hint_age">Tuổi</string>
+    <string name="hint_height">Chiều cao (cm)</string>
+    <string name="hint_weight">Cân nặng (kg)</string>
+    <string name="label_gender">Giới tính</string>
+    <string name="label_activity">Mức độ vận động</string>
+    <string name="label_goal">Mục tiêu của bạn</string>
+    <string name="btn_get_started">Bắt đầu ngay!</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Chào buổi sáng, %s! ☀️</string>
+    <string name="home_greeting_afternoon">Chào buổi chiều, %s! 🌤️</string>
+    <string name="home_greeting_evening">Chào buổi tối, %s! 🌙</string>
+    <string name="label_calories_left">Còn lại</string>
+    <string name="label_eaten">Đã ăn</string>
+    <string name="label_burned">Tiêu thụ</string>
+    <string name="label_target">Mục tiêu</string>
+    <string name="label_protein">Đạm</string>
+    <string name="label_carbs">Tinh bột</string>
+    <string name="label_fat">Chất béo</string>
+    <string name="label_recommendation">Gợi ý bữa tiếp theo</string>
+
+    <!-- Diary -->
+    <string name="diary_breakfast">🌅 Bữa sáng</string>
+    <string name="diary_lunch">☀️ Bữa trưa</string>
+    <string name="diary_dinner">🌙 Bữa tối</string>
+    <string name="diary_snack">🍎 Ăn vặt</string>
+    <string name="btn_add_food">+ Thêm món ăn</string>
+    <string name="search_food_hint">Tìm tên món ăn...</string>
+
+    <!-- Water -->
+    <string name="water_title">💧 Uống nước hôm nay</string>
+    <string name="water_unit">ml</string>
+    <string name="water_add_250">+250ml</string>
+    <string name="water_add_500">+500ml</string>
+    <string name="water_add_custom">Tùy chỉnh</string>
+
+    <!-- Stats -->
+    <string name="stats_7days">7 ngày</string>
+    <string name="stats_14days">14 ngày</string>
+    <string name="stats_30days">30 ngày</string>
+    <string name="stats_calorie_chart">Biểu đồ Calo</string>
+    <string name="stats_water_chart">Biểu đồ Uống nước</string>
+    <string name="stats_weight_trend">Xu hướng cân nặng</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Hồ sơ sức khỏe</string>
+    <string name="profile_bmi">Chỉ số BMI</string>
+    <string name="profile_bmr">BMR (Calo cơ bản)</string>
+    <string name="profile_tdee">TDEE (Tổng calo/ngày)</string>
+    <string name="btn_edit_profile">Chỉnh sửa</string>
+    <string name="btn_save">Lưu lại</string>
+
+    <!-- Common -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_gram">g</string>
+    <string name="unit_ml">ml</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_delete">Xóa</string>
+    <string name="msg_delete_confirm">Bạn có chắc muốn xóa không?</string>
+    <string name="msg_required_fields">Vui lòng điền đầy đủ thông tin!</string>
+</resources>
