@@ -1,0 +1,88 @@
+﻿@model IEnumerable<WatchStore.Models.MOrderdetail>
+@{
+    var order = ViewBag.Order as WatchStore.Models.MOrder;
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section py-5">
+    <div class="container">
+        <h2>Chi tiết đơn hàng: @order.Code</h2>
+
+        <p><strong>Ngày đặt:</strong> @order.CreateDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Tổng tiền:</strong> @(order.TotalAmount.HasValue ? order.TotalAmount.Value.ToString("N0") + "₫" : "0₫")</p>
+        <p><strong>Trạng thái:</strong> @(order.Status == 1 ? "Đã xác nhận" : "Chưa xác nhận")</p>
+
+        <hr />
+        <h4>Thông tin người nhận</h4>
+        <table class="table table-bordered">
+            <tr>
+                <th>Họ tên</th>
+                <td>@order.DeliveryName</td>
+            </tr>
+            <tr>
+                <th>Số điện thoại</th>
+                <td>@order.DeliveryPhone</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@order.DeliveryEmail</td>
+            </tr>
+            <tr>
+                <th>Địa chỉ giao hàng</th>
+                <td>@order.DeliveryAddress</td>
+            </tr>
+            <tr>
+                <th>Phương thức thanh toán</th>
+                <td>@order.DeliveryPaymentMethod</td>
+            </tr>
+        </table>
+
+        <h4>Thông tin tài khoản đặt hàng</h4>
+        <table class="table table-bordered">
+            <tr>
+                <th>Họ tên</th>
+                <td>@(order.User != null ? order.User.FullName : "—")</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@(order.User != null ? order.User.Email : "—")</td>
+            </tr>
+            <tr>
+                <th>Số điện thoại</th>
+                <td>@(order.User != null ? order.User.Phone : "—")</td>
+            </tr>
+            <tr>
+                <th>Địa chỉ</th>
+                <td>@(order.User != null ? order.User.Address : "—")</td>
+            </tr>
+        </table>
+
+
+        <hr />
+        <h4>Danh sách sản phẩm</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductId</td>
+                        <td>@item.Price.ToString("N0")₫</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Amount.ToString("N0")₫</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a href="@Url.Action("History", "Cart")" class="btn btn-secondary">Quay lại</a>
+    </div>
+</section>

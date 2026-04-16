@@ -1,0 +1,102 @@
+﻿@model List<WatchStore.Models.OrderStatus>
+
+@{
+    ViewBag.Title = "Quản lý trạng thái đơn hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+    var orderId = ViewBag.OrderId != null ? (int)ViewBag.OrderId : 0; // lấy OrderId nếu có
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Quản lý trạng thái đơn hàng</h2>
+
+    <!-- ✅ Nút quay lại -->
+    <form method="get" action="@Url.Action("Details", "AdminOrder", new { id = orderId })">
+        <button type="submit" class="btn btn-secondary mb-3">
+            ⬅ Quay lại
+        </button>
+    </form>
+
+    <!-- Form thêm trạng thái -->
+    <div class="mb-4">
+        <h5>Thêm trạng thái mới</h5>
+        @using (Html.BeginForm("AddStatus", "AdminOrder", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="input-group" style="max-width: 400px;">
+                <input type="text" name="name" class="form-control" placeholder="Nhập tên trạng thái..." required />
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-success">Thêm</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Form cập nhật hàng loạt -->
+    @using (Html.BeginForm("UpdateAllStatus", "AdminOrder", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <table class="table table-bordered table-hover">
+            <thead class="thead-dark">
+                <tr>
+                    <th style="width: 60px;">ID</th>
+                    <th>Tên trạng thái</th>
+                    <th style="width: 180px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    for (int i = 0; i < Model.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                @Model[i].Id
+                                <input type="hidden" name="statuses[@i].Id" value="@Model[i].Id" />
+                            </td>
+                            <td>
+                                <input type="text" name="statuses[@i].Name" value="@Model[i].Name" class="form-control" />
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-sm"
+                                        onclick="deleteStatus(@Model[i].Id)">
+                                    Xóa
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">Chưa có trạng thái nào</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-primary">💾 Lưu tất cả thay đổi</button>
+    }
+</div>
+
+@section scripts {
+    <script>
+        function deleteStatus(id) {
+            if (confirm("Bạn có chắc muốn xóa trạng thái này không?")) {
+                var form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/AdminOrder/DeleteStatus/' + id;
+
+                var token = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (token) {
+                    var tokenInput = document.createElement('input');
+                    tokenInput.type = 'hidden';
+                    tokenInput.name = '__RequestVerificationToken';
+                    tokenInput.value = token.value;
+                    form.appendChild(tokenInput);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+}

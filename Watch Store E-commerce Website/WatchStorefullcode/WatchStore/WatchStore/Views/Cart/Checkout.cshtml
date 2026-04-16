@@ -1,0 +1,268 @@
+﻿@using WatchStore.Library
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+<script src="~/Public/js/target.min.js"></script>
+@Html.Partial("_Nofit")
+
+<section class="main-content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="bstore-breadcrumb">
+                    <a href="~/">Trang chủ</a>
+                    <span><i class="fa fa-caret-right"></i></span>
+                    <span>Giỏ hàng</span>
+                </div>
+            </div>
+        </div>
+
+        @if (Session["Cart"] == null)
+        {
+            <h1>Giỏ hàng rỗng</h1>
+        }
+        else
+        {
+            <form id="paymentForm" method="post" action="/Cart/Payment">
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="cart-summary">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Sản phẩm</th>
+                                        <th class="text-center">Đơn giá</th>
+                                        <th class="text-right">Unit price</th>
+                                        <th class="text-center">Số lượng</th>
+                                        <th class="text-right">Thành tiền</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ double TongTien = 0; }
+                                    @foreach (var c in (List<ModelCart>)Session["Cart"])
+                                    {
+                                        TongTien += (c.Price * c.Quantity);
+                                        <tr>
+                                            <td>@c.ProductID</td>
+                                            <td class="cart-product">
+                                                <a href="~/@c.Slug">
+                                                    <img src="~/Public/library/product/@c.Image" alt="@c.Name" />
+                                                </a>
+                                            </td>
+                                            <td class="cart-description">
+                                                <p class="product-name"><a href="~/@c.Slug">@c.Name</a></p>
+                                            </td>
+                                            <td class="text-right">@c.Price.ToString("N0")₫</td>
+                                            <td class="text-center">
+                                                <input type="number" value="@c.Quantity" min="1" disabled class="form-control" />
+                                            </td>
+                                            <td class="text-right">@((c.Price * c.Quantity).ToString("N0"))₫</td>
+                                            <td class="text-center">
+                                                <a href="/cart/removeall"><i class="fa fa-trash-o"></i></a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" rowspan="4"></td>
+                                        <td colspan="3" class="text-right">Tiền thanh toán</td>
+                                        <td class="text-right">@TongTien.ToString("N0")₫</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-right">Tiền Ship</td>
+                                        <td class="text-right">0 ₫</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-right">Voucher giảm giá</td>
+                                        <td class="text-right">0 ₫</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-right"><strong>Tổng</strong></td>
+                                        <td class="text-right"><strong>@TongTien.ToString("N0")₫</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>Thông tin giao hàng</label>
+                            <div class="form-group">
+                                <label>Họ tên</label>
+                                <input type="text" name="FullName" class="form-control"
+                                       value="@(ViewBag.Info != null ? ViewBag.Info.FullName : "")" />
+                            </div>
+                            <div class="form-group">
+                                <label>SĐT</label>
+                                <input type="number" name="Phone" class="form-control"
+                                       value="@(ViewBag.Info != null ? "0" + ViewBag.Info.Phone : "")" />
+                            </div>
+                            <div class="form-group">
+                                <label>Địa chỉ</label>
+                                <input type="text" name="Address" class="form-control"
+                                       value="@(ViewBag.Info != null ? ViewBag.Info.Address : "")" />
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="text" name="Email" class="form-control"
+                                       value="@(ViewBag.Info != null ? ViewBag.Info.Email : "")" />
+                            </div>
+                            <div class="form-group">
+                                <label>Phương thức thanh toán</label>
+                                <select class="form-control" name="PaymentMethod" id="paymentMethod" required>
+                                    <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                                    <option value="Online">Thanh toán Online</option>
+                                </select>
+                            </div>
+
+                            <!-- Thông tin ngân hàng -->
+                            <div id="bankInfo" style="display:none;">
+                                <div class="form-group">
+                                    <label>Chọn ngân hàng</label>
+                                    <select class="form-control" name="BankName">
+                                        <option value="">-- Chọn ngân hàng --</option>
+                                        <option value="Vietcombank">Vietcombank</option>
+                                        <option value="Techcombank">Techcombank</option>
+                                        <option value="MB Bank">MB Bank</option>
+                                        <option value="ACB">ACB</option>
+                                        <option value="VPBank">VPBank</option>
+                                        <option value="Sacombank">Sacombank</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Số tài khoản của bạn</label>
+                                    <input type="text" class="form-control" name="BankAccount" placeholder="Nhập số tài khoản" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-1"></div>
+
+                        <div class="col-md-5">
+                            <label>Hoàn tất đơn hàng</label>
+                            <br /><br />
+                            <div class="form-group">Đơn hàng</div>
+                            <div class="form-group font-weight-bold text-danger">
+                                @TongTien.ToString("N0")₫
+                            </div>
+                            <div class="form-group">Phí vận chuyển</div>
+                            <div class="form-group font-weight-bold text-danger">0₫</div>
+                            <div class="form-group">Mã giảm giá</div>
+                            <div class="form-group font-weight-bold text-danger">0₫</div>
+                            <div class="form-group">Tổng cộng</div>
+                            <div class="form-group font-weight-bold text-danger" style="font-size:20px">
+                                @TongTien.ToString("N0")₫
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-3">
+                        <div class="returne-continue-shop">
+                            <a href="~/" class="continueshoping"><i class="fa fa-chevron-left"></i> Tiếp tục mua hàng</a>
+                            <button type="submit" class="procedtocheckout">Đặt hàng <i class="fa fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        // Ẩn/hiện phần ngân hàng khi chọn Online
+        $("#paymentMethod").on("change", function () {
+            if ($(this).val() === "Online") {
+                $("#bankInfo").slideDown();
+            } else {
+                $("#bankInfo").slideUp();
+                $("#bankInfo").find("input, select").val('');
+            }
+        });
+
+        $("#paymentForm").submit(function (e) {
+            e.preventDefault();
+
+            var form = $(this);
+            var isValid = true;
+            var paymentMethod = $("#paymentMethod").val();
+
+            form.find("input[name], select[name]").each(function () {
+                var name = $(this).attr("name");
+                var value = $(this).val().trim();
+
+                // Nếu COD thì bỏ qua kiểm tra bank
+                if (paymentMethod === "COD" && (name === "BankName" || name === "BankAccount")) {
+                    return;
+                }
+
+                if (!value) {
+                    isValid = false;
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Thiếu thông tin',
+                        text: 'Vui lòng điền đầy đủ thông tin trước khi đặt hàng.'
+                    });
+                    return false;
+                }
+            });
+
+            if (!isValid) return;
+
+            Swal.fire({
+                icon: 'question',
+                title: 'Xác nhận đặt hàng?',
+                text: 'Bạn có chắc chắn muốn đặt hàng với thông tin đã nhập?',
+                showCancelButton: true,
+                confirmButtonText: 'Xác nhận',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (paymentMethod === "Online") {
+                        // Nếu chọn Online -> gửi form thường (server xử lý QR/online)
+                        form.off('submit');
+                        form[0].submit();
+                    } else {
+                        // Nếu COD -> AJAX như cũ
+                        $.ajax({
+                            url: form.attr("action"),
+                            type: "POST",
+                            data: form.serialize(),
+                            success: function (res) {
+                                if (res.success) {
+                                    Swal.fire({
+                                        icon: 'info',
+                                        title: 'Vui lòng kiểm tra email!',
+                                        text: res.message || 'Vui lòng kiểm tra email để xác nhận đơn hàng.',
+                                        confirmButtonText: 'Đã hiểu'
+                                    }).then(() => {
+                                        window.location.href = '/gio-hang';
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Lỗi!',
+                                        text: res.message || 'Đặt hàng không thành công. Vui lòng thử lại.'
+                                    });
+                                }
+                            },
+                            error: function () {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Lỗi!',
+                                    text: 'Không thể kết nối đến máy chủ.'
+                                });
+                            }
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+}

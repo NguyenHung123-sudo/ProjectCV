@@ -1,0 +1,87 @@
+﻿@model WatchStore.Models.MProduct
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <h2 class="text-center mb-4">Chỉnh sửa sản phẩm</h2>
+
+        @using (Html.BeginForm("UpdateProduct", "AdminProduct", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.ID)
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Name)
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Price)
+                @Html.TextBoxFor(m => m.Price, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.ProPrice)
+                @Html.TextBoxFor(m => m.ProPrice, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Discount)
+                @Html.TextBoxFor(m => m.Discount, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Quantity)
+                @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.CateID, "Loại sản phẩm")
+                @Html.TextBoxFor(m => m.CateID, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Detail)
+                @Html.TextAreaFor(m => m.Detail, new { @class = "form-control", rows = 4 })
+                @Html.ValidationMessageFor(m => m.Detail, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.Description)
+                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 3 })
+                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.MetaKey)
+                @Html.TextBoxFor(m => m.MetaKey, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.MetaDesc)
+                @Html.TextBoxFor(m => m.MetaDesc, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Ảnh hiện tại:</label><br />
+                <img src="@Url.Content("~/Public/user/img/product/" + Model.Image)" width="120" /><br />
+
+                <label>Chọn ảnh mới:</label>
+                <input type="file" name="ImageFile" class="form-control mt-1" />
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-4">Cập nhật</button>
+                <a href="@Url.Action("Index", "AdminProduct")" class="btn btn-secondary px-4">Quay lại</a>
+            </div>
+
+            <div class="mt-3">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            </div>
+        }
+    </div>
+</section>

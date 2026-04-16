@@ -1,0 +1,52 @@
+﻿@model IEnumerable<WatchStore.Models.MMenu>
+
+<div class="col-lg-10 col-md-9 col-sm-12 col-xs-12 no-padding-right menuarea">
+    <div class="mainmenu">
+        <nav>
+            <ul class="mega-menu">
+                <li class="menu-dropdown @(Request.Url.AbsolutePath == "/" ? "menu-current" : "")">
+                    <a href="~/" class="menulink">Trang Chủ</a>
+                </li>
+
+                @foreach (var item in Model)
+                {
+                    if (item.Link.ToLower() == "gioi-thieu")
+                    {
+                        // Nếu là admin -> hiện menu Admin
+                        if (Session["User_Role"] != null && (int)Session["User_Role"] == 0)
+                        {
+                            <li class="menu-dropdown">
+                                <a href="/AdminProduct/Index" class="menulink text-warning font-weight-bold">Admin</a>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="menu-dropdown">
+                            <a href="~/@item.Link" class="menulink">@item.Name</a>
+                        </li>
+                    }
+                }
+
+                @Html.Action("MainMenuWithCategory", "Module")
+
+                @if (Session["User_Name"] != null)
+                {
+                    // ✅ Chỉ hiển thị Lịch sử khi KHÔNG phải admin
+                    var isAdmin = Session["User_Role"] != null && (int)Session["User_Role"] == 0;
+
+                    if (!isAdmin)
+                    {
+                        <li class="menu-dropdown">
+                            <a href="/Cart/History" class="menulink">Lịch sử</a>
+                        </li>
+                    }
+
+                    <li class="menu-dropdown">
+                        <a href="/Account/Manage" class="menulink">Cài Đặt</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>

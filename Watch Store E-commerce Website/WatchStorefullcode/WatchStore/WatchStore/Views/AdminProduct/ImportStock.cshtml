@@ -1,0 +1,57 @@
+﻿@model WatchStore.Models.MProduct
+@{
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";   // ✅ Dùng layout quản trị, tránh lỗi
+    ViewBag.Title = "Cập nhật tồn kho";
+}
+
+<div class="container mt-4">
+    <h2>📦 Quản lý tồn kho cho: <span class="text-primary">@Model.Name</span></h2>
+    <hr />
+
+    <p>
+        <b>Tồn kho hiện tại:</b>
+        <span class="text-success">@Model.Quantity</span>
+    </p>
+
+    @using (Html.BeginForm("ImportStock", "AdminProduct", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.ID)
+
+        <div class="form-group">
+            <label>Chọn thao tác:</label>
+            <select name="updateType" id="updateType" class="form-control" onchange="toggleInput()">
+                <option value="add">➕ Nhập thêm hàng</option>
+                <option value="set">📝 Cập nhật trực tiếp số lượng</option>
+            </select>
+        </div>
+
+        <div id="add-section" class="form-group mt-2">
+            <label>Nhập thêm số lượng:</label>
+            <input type="number" name="quantity" class="form-control" min="1" placeholder="Nhập số lượng thêm..." />
+        </div>
+
+        <div id="set-section" class="form-group mt-2" style="display:none;">
+            <label>Nhập số lượng tồn kho mới:</label>
+            <input type="number" name="newQuantity" class="form-control" min="0" value="@Model.Quantity" />
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">💾 Xác nhận</button>
+        <a href="@Url.Content("~/AdminProduct/Index")" class="btn btn-secondary mt-3">⬅ Quay lại</a>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success mt-3">@TempData["Success"]</div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        function toggleInput() {
+            var type = document.getElementById("updateType").value;
+            document.getElementById("add-section").style.display = (type === "add") ? "block" : "none";
+            document.getElementById("set-section").style.display = (type === "set") ? "block" : "none";
+        }
+    </script>
+}

@@ -1,0 +1,22 @@
+﻿@model IEnumerable<WatchStore.Models.MTopic>
+@{
+    ViewBag.Title = "Tin tức";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="latest-news-area py-4">
+    @foreach (var top in Model)
+    {
+        <div class="container mb-5">
+            <div class="center-title-area mb-3">
+                <h2 class="center-title">
+                    <a href="/@top.Slug" class="text-dark text-uppercase">@top.Name</a>
+                </h2>
+            </div>
+
+            <div class="row">
+                @Html.Action("PostHome", "Module", new { topid = top.Id })
+            </div>
+        </div>
+    }
+</section>

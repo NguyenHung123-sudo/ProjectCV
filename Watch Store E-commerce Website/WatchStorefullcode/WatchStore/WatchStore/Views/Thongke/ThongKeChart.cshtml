@@ -1,0 +1,79 @@
+﻿@model List<WatchStore.ViewModels.ThongKeDoanhSoViewModel>
+@{
+    ViewBag.Title = "Thống kê doanh thu";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+    var type = ViewBag.Type as string;
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">
+        📊 Thống kê doanh thu theo
+        @if (type == "day")
+        {<span>ngày</span> }
+        else if (type == "month")
+        { <span>tháng</span> }
+        else
+        { <span>năm</span>}
+    </h2>
+
+    <div class="text-center mb-4">
+        <a href="@Url.Action("DoanhThuTheoNgay", "ThongKe")" class="btn btn-outline-primary @(type=="day"?"active":"")">Theo ngày</a>
+        <a href="@Url.Action("DoanhThuTheoThang", "ThongKe")" class="btn btn-outline-success @(type=="month"?"active":"")">Theo tháng</a>
+        <a href="@Url.Action("DoanhThuTheoNam", "ThongKe")" class="btn btn-outline-danger @(type=="year"?"active":"")">Theo năm</a>
+    </div>
+
+    <canvas id="chartDoanhThu" height="120"></canvas>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('chartDoanhThu').getContext('2d');
+
+        const labels = [
+            @Html.Raw(String.Join(",", Model.Select(m =>
+                $"\"{(ViewBag.Type == "day" ? m.Ngay.ToString("dd/MM/yyyy") : ViewBag.Type == "month" ? m.Ngay.ToString("MM/yyyy") : m.Ngay.ToString("yyyy"))}\"")))
+        ];
+
+        const doanhThu = [
+            @Html.Raw(String.Join(",", Model.Select(m => m.TongDoanhThu.ToString().Replace(",", "."))))
+        ];
+
+        const donHang = [
+            @Html.Raw(String.Join(",", Model.Select(m => m.SoLuongDonHang)))
+        ];
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Doanh thu (VNĐ)',
+                        data: doanhThu,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Số lượng đơn hàng',
+                        data: donHang,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'Biểu đồ doanh thu' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

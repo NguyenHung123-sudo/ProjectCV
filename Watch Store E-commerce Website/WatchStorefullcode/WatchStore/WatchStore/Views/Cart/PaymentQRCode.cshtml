@@ -1,0 +1,30 @@
+﻿@model WatchStore.Models.OrderViewModel
+@{
+    ViewBag.Title = "Quét mã để thanh toán";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section py-5">
+    <div class="container text-center">
+        <h2>Thanh toán Online</h2>
+        <p>Vui lòng quét mã QR bên dưới để thanh toán số tiền:</p>
+        <h3 class="text-danger">@Model.Total.ToString("N0")₫</h3>
+
+        <div class="my-4">
+            @if (!string.IsNullOrEmpty(Model.QRCodeUrl))
+            {
+                <img src="@Model.QRCodeUrl" alt="Mã QR thanh toán" class="img-thumbnail" style="max-width: 300px;" />
+            }
+            else
+            {
+                <p class="text-warning">Không tìm thấy mã QR. Vui lòng thử lại!</p>
+            }
+        </div>
+
+        <p>Giao dịch sẽ được xử lý sau khi bạn chuyển khoản thành công.</p>
+
+        <a href="~/" class="btn btn-success mt-3">
+            <i class="fa fa-home"></i> Về trang chủ
+        </a>
+    </div>
+</section>

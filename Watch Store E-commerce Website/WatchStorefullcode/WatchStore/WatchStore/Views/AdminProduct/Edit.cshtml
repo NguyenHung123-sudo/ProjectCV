@@ -1,0 +1,41 @@
+﻿@model WatchStore.Models.MProduct
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 bg-white p-4 shadow rounded">
+                <h2 class="text-center mb-4">Sửa sản phẩm</h2>
+
+                @using (Html.BeginForm("Edit", "AdminProduct", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.ID)
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.Name)
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        @Html.LabelFor(m => m.Price)
+                        @Html.TextBoxFor(m => m.Price, new { @class = "form-control" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Ảnh hiện tại:</label><br />
+                        <img src="~/Public/user/img/product/@Model.Image" width="80" /><br />
+                        <label>Chọn ảnh mới (nếu thay):</label>
+                        <input type="file" name="ImageFile" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Cập nhật</button>
+                    <a href="@Url.Action("Index", "AdminProduct")" class="btn btn-secondary">Quay lại</a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

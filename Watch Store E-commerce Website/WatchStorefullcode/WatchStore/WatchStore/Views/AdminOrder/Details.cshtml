@@ -1,0 +1,98 @@
+﻿@model WatchStore.Models.MOrder
+@using WatchStore.Models
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+
+    var items = ViewBag.Items as List<MOrderdetail>;
+    var products = ViewBag.Products as List<MProduct>;
+    var statusList = ViewBag.StatusList as SelectList;
+    var currentStatus = ViewBag.CurrentStatusName as string;
+    var user = ViewBag.User as MUser;
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <h2 class="mb-3">Chi tiết đơn hàng #@Model.Id</h2>
+
+        <!-- 🧍‍♂️ Thông tin tài khoản đặt hàng -->
+        <h4 class="mt-4 mb-2">🧍‍♂️ Thông tin tài khoản đặt hàng</h4>
+        @if (user != null)
+        {
+            <p><strong>Họ tên:</strong> @user.FullName</p>
+            <p><strong>Email:</strong> @user.Email</p>
+            <p><strong>Số điện thoại:</strong> @user.Phone</p>
+            <p><strong>Địa chỉ:</strong> @user.Address</p>
+        }
+        else
+        {
+            <p class="text-muted fst-italic">Không có thông tin tài khoản (có thể khách đặt hàng không đăng nhập).</p>
+        }
+
+        <hr />
+
+        <!-- 📦 Thông tin người nhận hàng -->
+        <h4 class="mt-4 mb-2">📦 Thông tin người nhận hàng</h4>
+        <p><strong>Họ tên:</strong> @Model.DeliveryName</p>
+        <p><strong>Email:</strong> @Model.DeliveryEmail</p>
+        <p><strong>Số điện thoại:</strong> @Model.DeliveryPhone</p>
+        <p><strong>Địa chỉ giao hàng:</strong> @Model.DeliveryAddress</p>
+        <p><strong>Phương thức thanh toán:</strong> @Model.DeliveryPaymentMethod</p>
+
+        <hr />
+
+        <p><strong>Ngày tạo đơn:</strong> @Model.CreateDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p>
+            <strong>Trạng thái hiện tại:</strong>
+            @(string.IsNullOrEmpty(currentStatus) ? "Không xác định" : currentStatus)
+        </p>
+
+        <!-- Cập nhật trạng thái -->
+        <form action="@Url.Action("ChangeStatus", "AdminOrder")" method="post"
+              class="mb-4 d-flex align-items-center flex-wrap">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <label for="status" class="me-2 mb-0">Cập nhật trạng thái:</label>
+            @Html.DropDownList("status", statusList, new { @class = "form-control d-inline w-auto mx-2" })
+            <button type="submit" class="btn btn-sm btn-success me-2 mt-2 mt-md-0">Cập nhật</button>
+            <a href="@Url.Action("ManageStatus", "AdminOrder", new { orderId = Model.Id })"
+               class="btn btn-sm btn-primary mt-2 mt-md-0">Quản lý trạng thái</a>
+        </form>
+
+        <!-- Danh sách sản phẩm -->
+        <h4 class="mb-3">Danh sách sản phẩm:</h4>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (items != null && items.Any())
+                {
+                    foreach (var item in items)
+                    {
+                        var prod = products.FirstOrDefault(p => p.ID == item.ProductId);
+                        <tr>
+                            <td>@(prod?.Name ?? "Không tìm thấy")</td>
+                            <td>@item.Quantity</td>
+                            <td>@String.Format("{0:0,0₫}", item.Price)</td>
+                            <td>@String.Format("{0:0,0₫}", item.Quantity * item.Price)</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            Không có sản phẩm trong đơn hàng
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

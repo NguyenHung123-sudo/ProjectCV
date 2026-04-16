@@ -1,0 +1,25 @@
+﻿@using WatchStore
+
+@if (Notification.has_flash())
+{
+    var Notifi = Notification.get_flash();
+    <input type="hidden" id="u_mgs_type" value="@Notifi.mgs_type" />
+    <input type="hidden" id="u_mgs" value="@Notifi.mgs" />
+}
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            var type = $('#u_mgs_type').val()?.trim();
+            var msg = $('#u_mgs').val()?.trim();
+
+            if (type && msg) {
+                Swal.fire({
+                    icon: type, // success | error | warning | info
+                    text: msg,
+                    confirmButtonText: 'OK'
+                });
+            }
+        });
+    </script>
+}

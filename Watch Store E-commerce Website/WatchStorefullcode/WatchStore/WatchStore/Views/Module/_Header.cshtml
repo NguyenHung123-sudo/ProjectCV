@@ -1,0 +1,177 @@
+﻿<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- HEADER-TOP -->
+<div class="header-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="header-left-menu">
+                    <div class="welcome-info">
+                        <span>Hotline: 0364 242 261</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="header-right-menu">
+                    <nav>
+                        @if (Session["User_Name"] == null)
+                        {
+                            <ul class="list-inline">
+                                <li><a href="#" data-toggle="modal" data-target="#loginModal">Đăng nhập</a></li>
+                                <li><a href="#" data-toggle="modal" data-target="#registerModal">Tạo tài khoản</a></li>
+                            </ul>
+                        }
+                        else
+                        {
+                            <ul class="list-inline">
+                                <li><a href="/account/order">Đơn hàng</a></li>
+                                <li><a href="#">Xin chào <span style="color:orangered;">@Session["User_Name"]</span></a></li>
+                                <li><a href="/account/userlogout">Đăng xuất</a></li>
+                            </ul>
+                        }
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Đăng nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form id="formLogin">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        <label>Tài khoản</label>
+                        <input type="text" name="User" id="LoginName" class="form-control" />
+                        <small id="nameHelp" class="text-danger"></small>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" name="Password" id="LoginPassword" class="form-control" />
+                        <small id="passHelp" class="text-danger"></small>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn_login_c">Đăng nhập</button>
+                    <p style="margin-top: 10px;">
+                        <a href="/Account/ForgotPassword">Quên mật khẩu?</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Tạo tài khoản</h4>
+            </div>
+            <div class="modal-body">
+                <form id="formRegister">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group"><label>Họ và tên</label><input type="text" name="FullName" id="FullName" class="form-control" /></div>
+                    <div class="form-group"><label>Tên đăng nhập</label><input type="text" name="Name" id="Name" class="form-control" /></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="Email" id="Email" class="form-control" /></div>
+                    <div class="form-group"><label>Số điện thoại</label><input type="text" name="Phone" id="Phone" class="form-control" /></div>
+                    <div class="form-group"><label>Địa chỉ</label><input type="text" name="Address" id="Address" class="form-control" /></div>
+                    <div class="form-group"><label>Mật khẩu</label><input type="password" name="Password" id="Pass" class="form-control" /></div>
+                    <div class="form-group"><label>Nhập lại mật khẩu</label><input type="password" id="RePass" class="form-control" /></div>
+                    <button type="button" class="btn btn-primary" id="btn_register">Tạo tài khoản</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function () {
+        // ĐĂNG NHẬP
+        $('#btn_login_c').click(function (e) {
+            e.preventDefault();
+            const User = $('#LoginName').val().trim();
+            const Password = $('#LoginPassword').val().trim();
+            const token = $('#formLogin input[name="__RequestVerificationToken"]').val();
+
+            $('#nameHelp').text('');
+            $('#passHelp').text('');
+
+            if (!User) return $('#nameHelp').text('Vui lòng nhập tài khoản!');
+            if (!Password) return $('#passHelp').text('Vui lòng nhập mật khẩu!');
+
+            $.ajax({
+                url: '/account/userlogin',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    User: User,
+                    Password: Password
+                },
+                dataType: 'json',
+                success: function (res) {
+                    if (res.s === 1) $('#nameHelp').text('Tài khoản không tồn tại');
+                    else if (res.s === 2) $('#passHelp').text('Mật khẩu không đúng');
+                    else if (res.s === 0) location.reload();
+                },
+                error: function () {
+                    Swal.fire('Lỗi', 'Kết nối máy chủ thất bại', 'error');
+                }
+            });
+        });
+
+        // ĐĂNG KÝ
+        $('#btn_register').click(function () {
+            const pass = $('#Pass').val().trim();
+            const repass = $('#RePass').val().trim();
+
+            if (!pass || !repass) {
+                return Swal.fire('Thiếu thông tin', 'Vui lòng nhập mật khẩu', 'warning');
+            }
+
+            if (pass !== repass) {
+                return Swal.fire('Cảnh báo', 'Mật khẩu không khớp', 'warning');
+            }
+
+            const requiredFields = ['#FullName', '#Name', '#Email', '#Phone', '#Pass'];
+            let missing = false;
+            requiredFields.forEach(function (id) {
+                if (!$(id).val().trim()) {
+                    missing = true;
+                }
+            });
+
+            if (missing) {
+                return Swal.fire('Thiếu thông tin', 'Vui lòng nhập đầy đủ các trường bắt buộc', 'warning');
+            }
+
+            const token = $('#formRegister input[name="__RequestVerificationToken"]').val();
+            const formData = $('#formRegister').serialize();
+
+            $.ajax({
+                url: "/account/register",
+                type: "POST",
+                data: formData,
+                dataType: 'json',
+                success: function (res) {
+                    if (res.Code === 0) {
+                        $('#formRegister')[0].reset();
+                        $('#registerModal').modal('hide');
+                        Swal.fire('Thành công', res.Message, 'success');
+                    } else {
+                        let detail = res.Inner || '';
+                        Swal.fire('Thất bại', res.Message + (detail ? '<br><small>' + detail + '</small>' : ''), 'warning');
+                    }
+                },
+                error: function () {
+                    Swal.fire('Lỗi', 'Không thể đăng ký', 'error');
+                }
+            });
+        });
+    });
+</script>
+<script src="~/Public/js/target.min.js"></script>

@@ -1,0 +1,150 @@
+﻿@using WatchStore.Library
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+<script src="~/Public/js/target.min.js"></script>
+@Html.Partial("_Nofit")
+
+<section class="main-content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="bstore-breadcrumb">
+                    <a href="~/">Trang chủ</a>
+                    <span><i class="fa fa-caret-right"></i></span>
+                    <span>Giỏ hàng</span>
+                </div>
+            </div>
+        </div>
+
+        @if (Session["Cart"] == null)
+        {
+            <h1>Giỏ hàng rỗng</h1>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" id="cart-summary">
+                            <thead>
+                                <tr>
+                                    <th class="cart-product">ID</th>
+                                    <th class="cart-product">Sản phẩm</th>
+                                    <th class="cart-avail text-center">Đơn giá</th>
+                                    <th class="cart-unit text-right">Unit price</th>
+                                    <th class="cart_quantity text-center">Số lượng</th>
+                                    <th class="cart-total text-right">Thành tiền</th>
+                                    <th class="cart-delete">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ double TongTien = 0; int count = 0; }
+                                @foreach (var c in (List<ModelCart>)Session["Cart"])
+                                {
+                                    count++;
+                                    TongTien += (c.Price * c.Quantity);
+                                    <tr>
+                                        <td class="cart-avail">@c.ProductID</td>
+                                        <td class="cart-product">
+                                            <a href="~/@c.Slug"><img alt="@c.Name" src="~/Public/library/product/@c.Image"></a>
+                                        </td>
+                                        <td class="cart-description">
+                                            <p class="product-name"><a href="~/@c.Slug">@c.Name</a></p>
+                                        </td>
+                                        <td class="cart-unit">
+                                            <ul class="price text-right">
+                                                <li class="price">@c.Price.ToString("N0")₫</li>
+                                            </ul>
+                                        </td>
+                                        <td class="cart_quantity text-center">
+                                            <div class="cart-plus-minus-button-checkOut">
+                                                <input class="cart-plus-minus" type="number" value="@c.Quantity" min="1" data-id="@c.ProductID" disabled />
+                                            </div>
+                                        </td>
+                                        <td class="cart-total">
+                                            <span class="price">@((c.Price * c.Quantity).ToString("N0"))₫</span>
+                                        </td>
+                                        <td class="cart-delete text-center">
+                                            <span>
+                                                <a href="cart/removeall"><i class="fa fa-trash-o"></i></a>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="cart-total-price">
+                                    <td colspan="3" rowspan="4"></td>
+                                    <td class="text-right" colspan="3">Tiền thanh toán</td>
+                                    <td class="price">@TongTien.ToString("N0")₫</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-right" colspan="3">Tiền Ship</td>
+                                    <td class="price">0 ₫</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-right" colspan="3">Voucher giảm giá</td>
+                                    <td class="price">0 ₫</td>
+                                </tr>
+                                <tr>
+                                    <td class="total-price-container text-right" colspan="3"><span>Tổng</span></td>
+                                    <td class="price"><span id="total-price">@TongTien.ToString("N0")₫</span></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="returne-continue-shop">
+                        <a href="~/" class="continueshoping"><i class="fa fa-chevron-left"></i> Tiếp tục mua hàng</a>
+                        <a href="#" class="checkAuth procedtocheckout">Đặt Hàng <i class="fa fa-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Nếu không có sản phẩm, ẩn nút thanh toán
+            var cartEmpty = '@Session["Cart"]' === '' || '@Session["Cart"]' === 'null';
+            if (cartEmpty) {
+                $('.procedtocheckout').hide();
+            }
+
+            // Khi click "Thanh toán"
+            $('.checkAuth').click(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '/cart/CheckAuth',
+                    type: 'GET',
+                    success: function (data) {
+                        if (data === 1) {
+                            window.location.href = "/thanh-toan";
+                        } else {
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Bạn cần đăng nhập để thanh toán!',
+                                showCancelButton: true,
+                                confirmButtonText: 'Đăng nhập',
+                                cancelButtonText: 'Hủy'
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    $('#loginModal').modal('show');
+                                }
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire('Không thể kết nối máy chủ!');
+                    }
+                });
+            });
+        });
+    </script>
+}

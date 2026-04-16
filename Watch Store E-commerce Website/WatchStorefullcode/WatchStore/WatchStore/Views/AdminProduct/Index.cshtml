@@ -1,0 +1,53 @@
+﻿@model IEnumerable<WatchStore.Models.MProduct>
+@{
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+    ViewBag.Title = "Quản lý sản phẩm";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="text-dark">Quản lý sản phẩm</h2>
+            <a href="@Url.Action("Create", "AdminProduct")" class="btn btn-success">
+                ➕ Thêm sản phẩm
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <table class="table table-bordered table-hover table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Tồn kho</th>
+                    <th>Ảnh</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ID</td>
+                        <td>@item.Name</td>
+                        <td>@string.Format("{0:N0} VNĐ", item.Price)</td>
+                        <td><strong>@item.Quantity</strong></td>
+                        <td>
+                            <img src="~/Public/user/img/product/@item.Image" alt="@item.Name" width="60" />
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", "AdminProduct", new { id = item.ID })" class="btn btn-sm btn-warning">✏️ Sửa</a>
+                            <a href="@Url.Action("ImportStock", "AdminProduct", new { id = item.ID })" class="btn btn-sm btn-info">📦 Nhập hàng</a>
+                            <a href="@Url.Action("Delete", "AdminProduct", new { id = item.ID })" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xoá không?');">🗑 Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

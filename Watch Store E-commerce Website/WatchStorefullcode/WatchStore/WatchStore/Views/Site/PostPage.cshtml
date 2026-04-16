@@ -1,0 +1,56 @@
+﻿@model WatchStore.Models.MPost
+@{
+    ViewBag.Title = Model.Title;
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<div class="post-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+
+            <div class="col-md-8">
+                <!-- ✅ Kiểm tra nếu nội dung Detail không chứa mã HTML phá layout -->
+                @{
+                    var detail = Model.Detail ?? "";
+                    if (!detail.Contains("<!DOCTYPE") && !detail.Contains("<html"))
+                    {
+                        @Html.Raw(detail)
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            ⚠ Nội dung bài viết chứa HTML không hợp lệ. Vui lòng kiểm tra lại trong hệ thống quản trị.
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="col-md-2"></div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-2"></div>
+
+            <div class="col-md-8">
+                <h2 style="color:darkgoldenrod">Xem thêm</h2>
+                @Html.Action("PListPage", "Module")
+
+                <!-- ✅ Hiển thị nút Quản lý sản phẩm nếu là admin -->
+                @if (Session["User_Role"] != null && (int)Session["User_Role"] == 0)
+                {
+                    <div class="my-3">
+                        <a href="/AdminProduct/Index" class="btn btn-outline-primary btn-block">
+                            ➕ Quản lý sản phẩm
+                        </a>
+                    </div>
+                }
+
+                <!-- Facebook comment plugin -->
+                <div class="fb-comments" data-href="@Request.Url.GetLeftPart(UriPartial.Path)" data-width="100%" data-numposts=""></div>
+            </div>
+
+            <div class="col-md-2"></div>
+        </div>
+    </div>
+</div>

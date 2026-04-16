@@ -1,0 +1,257 @@
+﻿@model WatchStore.Models.MProduct
+@{
+    ViewBag.Title = @Model.Name;
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+@Html.Partial("_Nofit")
+<section class="main-content-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="bstore-breadcrumb">
+                    <a href="~/">Trang Chủ<span><i class="fa fa-caret-right"></i> </span> </a>
+                    <span> @Model.Name</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                <div class="main-content-background">
+                    <div class="row">
+                        <div class="col-lg-5 col-md-5 col-sm-4 col-xs-12">
+                            <div class="single-product-view">
+                                <div class="tab-content">
+                                    <div class="tab-pane active" id="thumbnail_1">
+                                        <div class="single-product-image">
+                                            <img src="~/Public/library/product/@Model.Image" alt="@Model.Name" />
+                                            <a class="new-mark-box" href="#">new</a>
+                                            <a class="fancybox" href="~/Public/library/product/@Model.Image" data-fancybox-group="gallery"><span class="btn large-btn">View larger <i class="fa fa-search-plus"></i></span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 col-md-7 col-sm-8 col-xs-12">
+                            <div class="single-product-descirption">
+                                <div class="single-product-top">
+                                    <div class="single-product-left">
+                                        <h2 class="d-inline">@Model.Name</h2>
+                                        @if (Session["User_Role"] != null && (int)Session["User_Role"] == 0)
+                                        {
+                                            <div class="mt-2">
+                                                <a href="@Url.Action("UpdateProduct", "AdminProduct", new { id = Model.ID })" class="btn btn-sm btn-warning me-2">
+                                                    ✏️ Chỉnh sửa
+                                                </a>
+
+                                                <a href="@Url.Action("Delete", "AdminProduct", new { id = Model.ID })"
+                                                   class="btn btn-sm btn-danger"
+                                                   onclick="return confirm('Bạn có chắc chắn muốn xoá sản phẩm này không?');">
+                                                    🗑️ Xoá
+                                                </a>
+                                            </div>
+                                        }
+
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= Model.ProRate)
+                                            {
+                                                <span class="fa fa-star checked"></span>
+                                            }
+                                            else
+                                            {
+                                                <span class="fa fa-star"></span>
+                                            }
+                                        }
+                                        <p>
+                                            Sản phẩm có sẵn:
+                                            @if (Model.Quantity > 0)
+                                            {
+                                                <span class="text-success">@Model.Quantity</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-danger"><b>Hết hàng</b></span>
+                                            }
+                                        </p>
+                                    </div>
+                                    <div class="single-product-condition">
+                                        <div class="single-product-price">
+                                            @if (Model.Discount == 1)
+                                            {
+                                                <h2>Giá hot: <span style="color:#d63031">@String.Format("{0:0,0₫}", Model.ProPrice)</span></h2>
+                                                <h2>Giá cũ: <del>@String.Format("{0:0,0₫}", Model.Price)</del></h2>
+                                            }
+                                            else
+                                            {
+                                                <h2>@String.Format("{0:0,0₫}", Model.Price)</h2>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="single-product-desc">
+                                    <p>@Html.Raw(Model.Detail)</p>
+                                </div>
+
+                                <div class="single-product-quantity">
+                                    <p class="small-title">Số lượng</p>
+                                    <div class="cart-quantity">
+                                        <div class="cart">
+                                            <div class="dec qtybutton" onclick="Tru();">-</div>
+                                            <input class="cart-plus-minus sing-pro-qty" type="number" id="qtyDpt" name="" value="1" min="1">
+                                            <div class="inc qtybutton" style="float:left;" onclick="Cong();">+</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="single-product-add-cart mt-3">
+                                    @if (Model.Quantity > 0)
+                                    {
+                                        <button class="add-cart-text" id="buy-btn" data-id="@Model.ID" title="Thêm vào giỏ hàng">🛒 Thêm vào giỏ hàng</button>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-danger mt-3"><b>⚠ Sản phẩm đã hết hàng - vui lòng quay lại sau!</b></p>
+                                    }
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN DƯỚI GIỮ NGUYÊN KHÔNG ĐỔI -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <ul class="nav nav-pills">
+                            <li class="active"><a data-toggle="pill" href="#home" class="tab-comment">Chi Tiết</a></li>
+                            <li><a data-toggle="pill" href="#menu1" class="tab-comment">Đánh Giá</a></li>
+                            <li><a data-toggle="pill" href="#menu2" class="tab-comment">Bình luận</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div id="home" class="tab-pane fade in active">
+                                <div class="tab-pane active" id="moreinfo">
+                                    <div class="tab-description">
+                                        <p>@Html.Raw(Model.Description)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="menu1" class="tab-pane fade">
+                                <div class="tab-rating">
+                                    <ul>
+                                        @foreach (var item in ViewBag.Rates)
+                                        {
+                                            <li>
+                                                <div class="d-flex-at">
+                                                    <div class="star">
+                                                        @for (int i = 1; i <= 5; i++)
+                                                        {
+                                                            if (i <= item.Rate)
+                                                            {
+                                                                <span class="fa fa-star checked"></span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="fa fa-star"></span>
+                                                            }
+                                                        }
+                                                    </div>
+                                                    <p>@item.CreateAt</p>
+                                                </div>
+                                                <p>Khách hàng <span>@item.UName : @item.Comment</span></p>
+                                            </li>
+                                        }
+                                    </ul>
+                                    <label for="rate">Đánh giá:</label>
+                                    <input id="rate" type="number" min="0" max="5" step="1" value="5" /><span class="fa fa-star checked"></span>
+                                    <br />
+                                    <textarea id="cmt" rows="5" cols="100"></textarea>
+                                    <br />
+                                    <button class="add-cart-text" id="btnRate" data-id="@Model.ID" title="Gửi" href="#">Gửi</button>
+                                </div>
+                            </div>
+                            <div id="menu2" class="tab-pane fade">
+                                <div class="fb-comments" data-href="@Request.Url.GetLeftPart(UriPartial.Path)" data-width="100%" data-numposts=""></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- HẾT GIỮ NGUYÊN -->
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                <div class="single-product-right-sidebar">
+                    <h2 class="left-title">Sản phẩm vừa nhập về</h2>
+                    <ul>
+                        @foreach (var item in ViewBag.news)
+                        {
+                            <li>
+                                <a href="~/@item.Slug" class="product-sidebar-flex">
+                                    <img src="~/Public/library/product/@item.Image" width="80px;" alt="@item.Name" />
+                                    <div class="r-sidebar-pro-content">
+                                        <h5>@item.Name</h5>
+                                        <h2 style="color:#d63031;">@String.Format("{0:0,0₫}", item.ProPrice)</h2>
+                                        <h3><del>@String.Format("{0:0,0₫}", item.Price)</del></h3>
+                                        <p>@item.MetaDesc</p>
+                                    </div>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function Cong() {
+        const num = parseInt($('#qtyDpt').val());
+        if (num < 99) $('#qtyDpt').val(num + 1);
+    }
+    function Tru() {
+        const num = parseInt($('#qtyDpt').val());
+        if (num > 1) $('#qtyDpt').val(num - 1);
+    }
+
+    $(document).on("click", "#buy-btn", function (e) {
+        e.preventDefault();
+        let pid = $(this).data("id");
+        let qty = parseInt($("#qtyDpt").val());
+
+        $.ajax({
+            url: "/Cart/Add",
+            type: "POST",
+            data: {
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
+                pid: pid,
+                qty: qty
+            },
+            success: function (res) {
+                if (res.result === 1 || res.result === 2) {
+                    Swal.fire('Thành công', 'Sản phẩm đã được thêm vào giỏ hàng!', 'success');
+                } else if (res.result === 3) {
+                    Swal.fire('Lỗi', 'Số lượng sản phẩm vượt quá tồn kho!', 'error');
+                } else if (res.result === 4) {
+                    Swal.fire({
+                        title: 'Bạn chưa đăng nhập!',
+                        text: 'Hãy đăng nhập để thêm sản phẩm vào giỏ hàng!',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Đăng nhập ngay'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            $('#loginModal').modal('show');
+                        }
+                    });
+                } else {
+                    Swal.fire('Lỗi', 'Không thể thêm sản phẩm!', 'error');
+                }
+            }
+        });
+    });
+</script>
+
+@Html.AntiForgeryToken()

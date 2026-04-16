@@ -1,0 +1,56 @@
+﻿@model IEnumerable<WatchStore.Models.MOrder>
+@{
+    ViewBag.Title = "Lịch sử mua hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section py-5">
+    <div class="container">
+        <h2>Lịch sử mua hàng</h2>
+        @if (!Model.Any())
+        {
+            <p>Bạn chưa có đơn hàng nào.</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày tạo</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thanh toán</th>
+                        <th>Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td>@o.Code</td>
+                            <td>@o.CreateDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@(o.TotalAmount.HasValue ? o.TotalAmount.Value.ToString("N0") + "₫" : "0₫")</td>
+                            <td>
+                                @if (o.Status == 0)
+                                {<span class="text-warning">Chưa xác nhận</span>;
+                                }
+                                else if (o.Status == 1)
+                                { <span class="text-success">Đã xác nhận</span>;
+                                }
+                                else
+                                { <span class="text-danger">Khác</span>;
+                                }
+                            </td>
+                            <td>@(o.DeliveryPaymentMethod == "COD" ? "COD" : "Online")</td>
+                            <td>
+                                <a href="@Url.Action("OrderDetail", "Cart", new { id = o.Id })" class="btn btn-sm btn-info">Xem</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</section>
+

@@ -1,0 +1,25 @@
+﻿@model IEnumerable<WatchStore.Models.MPost>
+
+<div class="row">
+    @foreach (var post in Model)
+    {
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <img src="~/Public/images/posts/@post.Img" class="card-img-top" alt="@post.Title" style="height: 200px; object-fit: cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="@Url.Action("Detail", "Posts", new { slug = post.Slug })" class="text-dark text-decoration-none">
+                            @post.Title
+                        </a>
+                    </h5>
+                    <p class="card-text text-muted" style="font-size: 14px;">
+                        @Html.Raw(post.Detail?.Length > 150 ? post.Detail.Substring(0, 150) + "..." : post.Detail)
+                    </p>
+                </div>
+                <div class="card-footer text-muted small">
+                    <i class="fa fa-calendar"></i> @post.Created_At.ToString("dd/MM/yyyy")
+                </div>
+            </div>
+        </div>
+    }
+</div>

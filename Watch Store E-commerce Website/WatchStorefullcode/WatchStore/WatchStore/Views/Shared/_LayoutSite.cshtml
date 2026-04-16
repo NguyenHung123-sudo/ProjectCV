@@ -1,0 +1,114 @@
+﻿@{
+    Layout = null;
+    var isAdmin = Session["User_Role"] != null && (int)Session["User_Role"] == 0;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Đồng hồ Perpetual - Sang trọng và chính xác">
+
+    <link rel="shortcut icon" href="~/Public/user/img/favicon.png" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="~/Public/user/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Public/user/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="~/Public/user/css/animate.css" />
+    <link rel="stylesheet" href="~/Public/user/css/jquery.fancybox.css" />
+    <link rel="stylesheet" href="~/Public/user/css/jquery.bxslider.css" />
+    <!--<link rel="stylesheet" href="~/Public/user/css/meanmenu.min.css" />-->
+    <link rel="stylesheet" href="~/Public/user/css/jquery-ui-slider.css" />
+    <link rel="stylesheet" href="~/Public/user/css/nivo-slider.css" />
+    <link rel="stylesheet" href="~/Public/user/css/owl.carousel.css" />
+    <link rel="stylesheet" href="~/Public/user/css/owl.theme.css" />
+    <link rel="stylesheet" href="~/Public/user/css/normalize.css" />
+    <link rel="stylesheet" href="~/Public/user/css/main.css" />
+    <link rel="stylesheet" href="~/Public/user/css/style.css" />
+    <link rel="stylesheet" href="~/Public/user/css/responsive.css" />
+    <link rel="stylesheet" href="~/Public/user/css/ie.css" />
+    <link rel="stylesheet" href="~/Public/user/css/alert.css" />
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/Public/user/js/bootstrap.min.js"></script>
+</head>
+
+<body class="index-2">
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+            src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v10.0&appId=206736594217518&autoLogAppEvents=1"
+            nonce="fl855pxE"></script>
+
+    <div class="container-fluid px-4">
+        <!-- Header -->
+        @Html.Action("Header", "Module")
+
+        <!-- Toggle Mobile Menu -->
+        <div class="mobile-menu-toggle d-md-none d-lg-none text-center p-2 bg-dark text-white" style="cursor:pointer;" onclick="toggleMobileMenu()">
+            ☰ MENU
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu d-md-none d-lg-none" style="display: none;">
+            @Html.Action("MainMenuMobile", "Module")
+        </div>
+        <!-- Admin links -->
+        @if (isAdmin)
+        {
+            <div class="text-center py-2 d-flex justify-content-center gap-2">
+                <a href="/AdminUser/Index" class="btn btn-info fw-bold">Quản lý người dùng</a>
+                <a href="/AdminOrder/Index" class="btn btn-warning fw-bold">Quản lý đơn hàng</a>
+                <a href="/ThongKe/DoanhThuTheoNgay" class="btn btn-success fw-bold">Thống kê doanh thu</a>
+            </div>
+        }
+
+        @Html.Action("Cart", "Module")
+
+        @RenderBody()
+
+        @if (TempData["message"] != null && TempData["alert"] != null)
+        {
+            <script>
+                Swal.fire({
+                    icon: '@TempData["alert"]',
+                    title: '@TempData["message"]',
+                    showConfirmButton: false,
+                    timer: 2500
+                });
+            </script>
+        }
+
+        @Html.Action("CompanyFacality", "Module")
+        @Html.Action("Footer", "Module")
+        @Html.Action("Copyright", "Module")
+    </div>
+
+    <script src="~/Public/user/js/jquery.fancybox.js"></script>
+    <script src="~/Public/user/js/jquery.bxslider.min.js"></script>
+   <!--<script src="~/Public/user/js/jquery.meanmenu.js"></script>-->
+    <script src="~/Public/user/js/owl.carousel.min.js"></script>
+    <script src="~/Public/user/js/jquery.nivo.slider.js"></script>
+    <script src="~/Public/user/js/jqueryui.js"></script>
+    <script src="~/Public/user/js/wow.js"></script>
+    <script src="~/Public/js/target.min.js"></script>
+    <script src="~/Public/js/popper.min.js"></script>
+    <script>
+        new WOW().init();
+
+        function toggleMobileMenu() {
+            var menu = document.getElementById("mobileMenu");
+            if (menu.style.display === "none" || menu.style.display === "") {
+                menu.style.display = "block";
+            } else {
+                menu.style.display = "none";
+            }
+        }
+    </script>
+    <script src="~/Public/user/js/main.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

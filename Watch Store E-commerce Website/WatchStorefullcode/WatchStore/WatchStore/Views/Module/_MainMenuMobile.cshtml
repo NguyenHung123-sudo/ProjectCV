@@ -1,0 +1,94 @@
+﻿@model IEnumerable<WatchStore.Models.MMenu>
+
+<style>
+    .mobile-menu-title {
+        font-weight: bold;
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .mobile-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .mobile-nav li {
+        margin: 5px 0;
+        background-color: #222;
+        text-align: left;
+        border-radius: 5px;
+        position: relative;
+    }
+
+    .mobile-nav li a {
+        display: block;
+        color: #fff;
+        padding: 10px 15px;
+        text-decoration: none;
+    }
+
+    .mobile-nav li a:hover {
+        background-color: #444;
+    }
+
+    .mobile-nav li ul {
+        list-style: none;
+        padding-left: 15px;
+        background-color: #333;
+        margin: 0;
+    }
+
+    .mobile-nav li ul li a {
+        font-size: 14px;
+        padding: 8px 15px;
+        background-color: #333;
+    }
+
+    .mobile-nav li ul li a:hover {
+        background-color: #555;
+    }
+
+    /* Optional: toggle caret for submenus */
+    .mobile-nav li > a::after {
+        content: " ▼";
+        float: right;
+        font-size: 10px;
+    }
+
+    .mobile-nav li ul {
+        display: block; /* You can use JS to toggle this if needed */
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-12 mobile-menu-area">
+        <div class="mobile-menu hidden-md hidden-lg" id="mob-menu">
+
+            <nav>
+                <ul class="mobile-nav">
+                    <li><a href="~/">Trang chủ</a></li>
+
+                    @foreach (var item in Model.Where(x => x.ParentId == 0 && x.Status == 1).OrderBy(x => x.Orders))
+                    {
+                        var subMenus = Model.Where(x => x.ParentId == item.Id && x.Status == 1).OrderBy(x => x.Orders);
+
+                        <li>
+                            <a href="~/@item.Link">@item.Name</a>
+
+                            @if (subMenus.Any())
+                            {
+                                <ul>
+                                    @foreach (var sub in subMenus)
+                                    {
+                                        <li><a href="~/@sub.Link">@sub.Name</a></li>
+                                    }
+                                </ul>
+                            }
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

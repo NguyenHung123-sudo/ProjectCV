@@ -1,0 +1,68 @@
+﻿@model IEnumerable<WatchStore.Models.MUser>
+@{
+    ViewBag.Title = "Quản lý tài khoản";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <h2 class="text-center mb-4">Quản lý tài khoản người dùng</h2>
+
+        <!-- 🔍 Tìm kiếm -->
+        <form method="get" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="keyword" class="form-control" placeholder="Tìm kiếm tên, email hoặc số điện thoại..." value="@Request["keyword"]" />
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-primary">Tìm</button>
+                </div>
+            </div>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Quyền</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.ID</td>
+                        <td>@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td>@u.Phone</td>
+                        <td>@(u.Access == 0 ? "Admin" : "User")</td>
+                        <td>
+                            <span class="badge @(u.Status == 1 ? "bg-success" : "bg-danger")">
+                                @(u.Status == 1 ? "Hoạt động" : "Đã khoá")
+                            </span>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", "AdminUser", new { id = u.ID })" class="btn btn-sm btn-warning">Sửa</a>
+                            <a href="@Url.Action("Delete", "AdminUser", new { id = u.ID })"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Bạn có chắc muốn xoá tài khoản này không?');">Xoá</a>
+                            <a href="@Url.Action("ToggleStatus", "AdminUser", new { id = u.ID })"
+                               class="btn btn-sm btn-secondary"
+                               onclick="return confirm('Bạn có chắc muốn thay đổi trạng thái tài khoản này không?');">
+                                @(u.Status == 1 ? "Khoá" : "Mở")
+                            </a>
+                            <a href="@Url.Action("ResetPassword", "AdminUser", new { id = u.ID })"
+                               class="btn btn-sm btn-dark"
+                               onclick="return confirm('Bạn có chắc muốn đặt lại mật khẩu cho tài khoản này không?');">
+                                Reset MK
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,19 @@
+﻿@model IEnumerable<WatchStore.Models.MCategory>
+@{
+    List<int> arrayID = ViewBag.ListCatID as List<int>;
+    int index = 0;
+}
+
+@foreach (var item in Model)
+{
+    <li class="menu-dropdown">
+        <a href="~/@item.Slug" class="menulink">@item.Name</a>
+
+        @if (arrayID != null && index < arrayID.Count)
+        {
+            <ul class="submenu">
+                @Html.Action("MainMenuWithSubCategory", "Module", new { id = arrayID[index] })
+            </ul>
+        }
+    </li>
+}

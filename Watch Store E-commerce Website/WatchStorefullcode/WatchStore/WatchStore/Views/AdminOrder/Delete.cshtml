@@ -1,0 +1,25 @@
+﻿@model WatchStore.Models.MOrder
+@{
+    ViewBag.Title = "Xoá đơn hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <h3 class="text-danger mb-3">Bạn có chắc muốn xoá đơn hàng <strong>#@Model.Id</strong> không?</h3>
+
+        <div class="mb-2">
+            <p><strong>Khách hàng:</strong> @ViewBag.User?.FullName</p>
+            <p><strong>Ngày tạo:</strong> @Model.CreateDate.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+
+        @using (Html.BeginForm("Delete", "AdminOrder", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", Model.Id)
+
+            <button type="submit" class="btn btn-danger">✅ Xác nhận xoá</button>
+            <a href="@Url.Action("Index", "AdminOrder")" class="btn btn-secondary">❌ Huỷ</a>
+        }
+    </div>
+</section>

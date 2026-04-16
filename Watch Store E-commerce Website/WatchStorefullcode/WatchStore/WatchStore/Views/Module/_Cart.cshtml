@@ -1,0 +1,75 @@
+﻿<script src="~/Public/js/target.min.js"></script>
+
+<header class="main-menu-area">
+    <div class="container">
+        <div class="row">
+            @if (Session["Cart"] != null)
+            {
+                var cartItems = (List<WatchStore.Library.ModelCart>)Session["Cart"];
+                double Tong = 0;
+                foreach (var item in cartItems) { Tong += item.Price * item.Quantity; }
+
+                <div class="col-lg-2 col-sm-12 col-xs-12 pull-right shopingcartarea">
+                    <div class="shopping-cart-out pull-right">
+                        <div class="shopping-cart">
+                            <a class="shop-link" href="gio-hang" title="Giỏ hàng">
+                                <i class="fa fa-shopping-cart cart-icon"></i>
+                                <b>Giỏ hàng</b>
+                                <span class="ajax-cart-quantity">@cartItems.Sum(x => x.Quantity)</span>
+                            </a>
+
+                            <div class="shipping-cart-overly">
+                                @foreach (var c in cartItems)
+                                {
+                                    <div class="shipping-item">
+                                        <a href="#"><span class="cross-icon"><i class="fa fa-times-circle"></i></span></a>
+                                        <div class="shipping-item-image">
+                                            <a href="~/@c.Slug"><img src="~/Public/library/product/@c.Image" width="80px" alt="@c.Name" /></a>
+                                        </div>
+                                        <div class="shipping-item-text">
+                                            <span>@c.Quantity<span class="pro-quan-x">x</span> <a href="~/@c.Slug" class="pro-cat">@c.Name</a></span>
+                                            <p>Đơn giá: @c.Price.ToString("N0") ₫</p>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="shipping-total-bill">
+                                    <div class="total-shipping-prices">
+                                        <span class="shipping-total">@Tong.ToString("N0") ₫</span>
+                                        <span>Tổng</span>
+                                    </div>
+                                </div>
+
+                                @* CHỈ HIỆN NÚT THANH TOÁN NẾU ĐÃ ĐĂNG NHẬP *@
+                                @if (Session["User_ID"] != null && cartItems.Count > 0)
+                                {
+                                    <div class="shipping-checkout-btn">
+                                        <a href="thanh-toan" id="login_cart">Thanh toán<i class="fa fa-chevron-right"></i></a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-lg-2 col-sm-12 col-xs-12 pull-right shopingcartarea">
+                    <div class="shopping-cart-out pull-right">
+                        <div class="shopping-cart">
+                            <a class="shop-link" href="gio-hang" title="Giỏ hàng rỗng">
+                                <i class="fa fa-shopping-cart cart-icon"></i>
+                                <b>Giỏ hàng</b>
+                                <span class="ajax-cart-quantity slc">0</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @* MENU *@
+            @Html.Action("MainMenu", "Module")
+        </div>
+        @Html.Action("MainMenuMobile", "Module")
+    </div>
+</header>

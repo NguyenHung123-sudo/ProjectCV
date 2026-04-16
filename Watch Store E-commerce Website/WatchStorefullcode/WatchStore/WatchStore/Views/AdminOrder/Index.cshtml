@@ -1,0 +1,89 @@
+﻿@model IEnumerable<WatchStore.Models.MOrder>
+@using WatchStore.Models
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+
+    // ép kiểu List để tránh lỗi CS1977
+    var users = ViewBag.Users as List<MUser> ?? new List<MUser>();
+    var search = ViewBag.Search as string ?? "";
+}
+
+<section class="main-content-section">
+    <div class="container">
+        <h2 class="text-center mb-4">Danh sách đơn hàng</h2>
+
+        @if (TempData["message"] != null)
+        {
+            var alert = TempData["alert"] as string ?? "info";
+            <div class="alert alert-@alert">@TempData["message"]</div>
+        }
+
+        <!-- Search form: action trỏ rõ ràng tới Index -->
+        <form method="get" action="@Url.Action("Index", "AdminOrder")" class="mb-4 d-flex">
+            <input type="text" name="search" class="form-control me-2"
+                   placeholder="Tìm theo mã đơn, tên KH hoặc số ĐT..."
+                   value="@search" />
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <a href="@Url.Action("Index", "AdminOrder")" class="btn btn-secondary ms-2">Làm mới</a>
+        </form>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Không tìm thấy đơn hàng nào.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var order in Model)
+                    {
+                        var user = users.FirstOrDefault(u => u.ID == order.CustemerId);
+                        <tr>
+                            <td>@(string.IsNullOrEmpty(order.Code) ? order.Id.ToString() : order.Code)</td>
+                            <td>@(user != null ? user.FullName : (order.DeliveryName ?? "Không xác định"))</td>
+                            <td>@order.CreateDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @{
+                                    var st = order.Status ?? 0;
+                                    string statusHtml = "";
+                                    switch (st)
+                                    {
+                                        case 1:
+                                            statusHtml = "<span class='badge bg-warning text-dark'>Chờ xử lý</span>";
+                                            break;
+                                        case 2:
+                                            statusHtml = "<span class='badge bg-info text-dark'>Đang giao</span>";
+                                            break;
+                                        case 3:
+                                            statusHtml = "<span class='badge bg-success'>Đã hoàn thành</span>";
+                                            break;
+                                        default:
+                                            statusHtml = "<span class='badge bg-secondary'>Không xác định</span>";
+                                            break;
+                                    }
+                                }
+                                @Html.Raw(statusHtml)
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Details","AdminOrder", new { id = order.Id })" class="btn btn-sm btn-primary">Chi tiết</a>
+                                <a href="@Url.Action("Delete","AdminOrder", new { id = order.Id })" class="btn btn-sm btn-danger">Xoá</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,55 @@
+﻿@model List<WatchStore.ViewModels.ThongKeDoanhSoViewModel>
+@using Newtonsoft.Json
+@{
+    ViewBag.Title = "Thống kê doanh thu theo ngày";
+    Layout = "~/Views/Shared/_LayoutSite.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">📊 Biểu đồ doanh thu theo ngày</h2>
+    <canvas id="doanhThuChart" height="100"></canvas>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // ✅ Dữ liệu từ server truyền qua Razor, được JSON hóa an toàn
+            const labels = @Html.Raw(JsonConvert.SerializeObject(Model.Select(x => x.Ngay.ToString("dd/MM"))));
+            const doanhThu = @Html.Raw(JsonConvert.SerializeObject(Model.Select(x => x.TongDoanhThu)));
+
+            const ctx = document.getElementById('doanhThuChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Doanh thu (VNĐ)',
+                        data: doanhThu,
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: 'Doanh thu theo ngày' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'VNĐ' }
+                        },
+                        x: {
+                            title: { display: true, text: 'Ngày' }
+                        }
+                    }
+                }
+            });
+        }); // ✅ Kết thúc document.addEventListener
+    </script>
+}
